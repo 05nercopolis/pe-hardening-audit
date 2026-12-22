@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pe-hardening-audit: check a Windows binary before you ship it</title>
+    <meta
+      name="description"
+      content="Static hardening audit for Windows PE32 and PE32+ files: ASLR, DEP, CFG, SafeSEH, W+X sections, manifest and imports, with SARIF 2.1.0 output. Runs in your browser."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://05nercopolis.github.io/pe-hardening-audit/" />
+    <meta property="og:title" content="pe-hardening-audit" />
+    <meta property="og:description" content="Check a Windows binary before you ship it. Static, safe Rust, SARIF 2.1.0." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%icon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This page runs the auditor in your browser, so it needs JavaScript. The command-line tool does not.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

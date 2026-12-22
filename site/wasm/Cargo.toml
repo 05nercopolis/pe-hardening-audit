@@ -1,0 +1,22 @@
+[package]
+name = "pe-hardening-audit-wasm"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "WebAssembly bridge that runs the pe-hardening-audit crate in the documentation site."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pe-hardening-audit = { path = "../.." }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"
+
+[workspace]
