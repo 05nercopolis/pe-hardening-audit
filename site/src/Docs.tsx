@@ -258,7 +258,7 @@ export function Footer() {
             <a href={`${REPO}/blob/main/SECURITY.md`}>SECURITY.md</a>
           </li>
           <li>
-            <a href={`${REPO}/blob/main/LICENSE`}>MIT licence</a>
+            <a href={`${REPO}/blob/main/LICENSE`}>MIT License</a>
           </li>
         </ul>
       </div>

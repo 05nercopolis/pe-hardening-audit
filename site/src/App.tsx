@@ -7,10 +7,22 @@ import './workbench.css';
 
 const REPO = 'https://github.com/05nercopolis/pe-hardening-audit';
 
-async function loadAuditor() {
-  const response = await fetch(wasmUrl);
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return createAuditor(await response.arrayBuffer());
+let auditorPromise: Promise<Auditor> | null = null;
+
+function loadAuditor(): Promise<Auditor> {
+  if (!auditorPromise) {
+    auditorPromise = fetch(wasmUrl)
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.arrayBuffer();
+      })
+      .then((bytes) => createAuditor(bytes))
+      .catch((error: unknown) => {
+        auditorPromise = null;
+        throw error;
+      });
+  }
+  return auditorPromise;
 }
 
 export function App() {
@@ -19,10 +31,18 @@ export function App() {
   const [demo, setDemo] = useState<{ ruleId: string; nonce: number } | null>(null);
 
   useEffect(() => {
+    let active = true;
     loadAuditor().then(
-      (audit) => setEngine({ audit }),
-      (error: unknown) => setEngine({ error: String(error) }),
+      (audit) => {
+        if (active) setEngine({ audit });
+      },
+      (error: unknown) => {
+        if (active) setEngine({ error: String(error) });
+      },
     );
+    return () => {
+      active = false;
+    };
   }, []);
 
   const showRule = (ruleId: string) => {
