@@ -1,0 +1,285 @@
+.doc-section {
+  padding-block: clamp(56px, 8vw, 112px) 0;
+}
+.doc-lead {
+  max-width: 60ch;
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: 18px;
+}
+
+/* Rules: family name in the margin, its rules in two columns. */
+.doc-family {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+  gap: 24px 32px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--ink);
+}
+.doc-family > h3 {
+  font-size: 24px;
+  font-stretch: 88%;
+  line-height: 1.15;
+}
+.doc-family > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+.doc-rule {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.doc-rule h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.doc-severity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+.doc-severity[data-gate='Blocking'] {
+  color: var(--block);
+}
+.doc-severity[data-gate='Advisory'] {
+  color: var(--advise);
+}
+.doc-hatch {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.doc-rule-text {
+  max-width: 58ch;
+  margin-block: 10px 16px;
+}
+.doc-rule .btn {
+  margin-top: auto;
+}
+
+/* CI gate: the exit codes are the poster, the commands sit beside it. */
+.doc-ci {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  margin-top: 40px;
+}
+.doc-exits {
+  display: grid;
+  grid-auto-rows: 1fr;
+  padding: 24px;
+  background: var(--mark);
+}
+.doc-exits > div {
+  display: grid;
+  grid-template-columns: 0.75em 1fr;
+  align-items: center;
+  gap: 24px;
+  font-size: clamp(96px, 13vw, 184px);
+}
+.doc-exits dt {
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+.doc-exits dd {
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.doc-exits dd::first-letter {
+  text-transform: uppercase;
+}
+.doc-commands {
+  display: grid;
+  align-content: space-between;
+  gap: 32px;
+}
+.doc-commands li {
+  min-width: 0;
+}
+.doc-code {
+  overflow-x: auto;
+  margin-block: 10px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--ink);
+  background: var(--shade);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.doc-code code {
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+.doc-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.doc-copy [role='status'] {
+  font-weight: 600;
+}
+.doc-rust {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
+  gap: 16px 48px;
+  margin-top: 56px;
+}
+.doc-rust h3 {
+  font-size: 24px;
+  font-stretch: 88%;
+}
+.doc-rust .doc-copy {
+  grid-column: 1;
+  align-self: start;
+}
+.doc-rust .doc-code {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin-block: 0;
+}
+
+/* Threat model: the mnemonic is set large, three across. */
+.doc-stride {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 40px;
+  margin-top: 40px;
+}
+.doc-initial {
+  display: block;
+  font-size: clamp(72px, 8vw, 120px);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.9;
+}
+.doc-stride h3 {
+  margin-top: 10px;
+  font-size: 20px;
+}
+.doc-stride dt {
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.doc-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 80px;
+}
+.doc-split > div {
+  min-width: 0;
+}
+.doc-subhead {
+  margin-bottom: 12px;
+  font-size: 28px;
+  font-stretch: 88%;
+  line-height: 1.1;
+}
+.doc-yours {
+  margin-top: 20px;
+}
+.doc-yours li {
+  padding-left: 20px;
+  border-left: 1.5px solid var(--ink);
+}
+.doc-yours li + li {
+  padding-top: 14px;
+}
+.doc-report {
+  padding: 28px;
+  background: var(--shade);
+}
+.doc-report ol {
+  margin-block: 16px 20px;
+  padding-left: 22px;
+  list-style: decimal;
+}
+.doc-report li + li {
+  margin-top: 8px;
+}
+.doc-report-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.doc-report dl {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+.doc-report dt {
+  color: var(--ink-2);
+}
+.doc-report dd {
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.doc-footer {
+  margin-top: clamp(56px, 8vw, 112px);
+  border-top: 1.5px solid var(--ink);
+}
+.doc-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 32px;
+  padding-block: 24px;
+}
+.doc-footer-name {
+  font-weight: 700;
+}
+.doc-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+.doc-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 1000px) {
+  .doc-stride {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .doc-family,
+  .doc-family > ul,
+  .doc-ci,
+  .doc-rust,
+  .doc-stride,
+  .doc-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doc-rust {
+    grid-template-rows: none;
+  }
+  .doc-rust .doc-code {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .doc-stride {
+    gap: 40px;
+  }
+  .doc-report {
+    padding: 20px;
+  }
+}

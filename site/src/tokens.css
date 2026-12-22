@@ -1,0 +1,150 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Drafting plate: black line on white, drafting hatches for memory permissions, flat yellow for the
+   selected bytes. Red, ochre and green only ever mean blocking, advisory and passed. Radius is 0. */
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --shade: #f0f2f3;
+  --ink: #111315;
+  --ink-2: #50565c;
+  --rule: #c9ced2;
+  --control: #6f767c;
+  --mark: #ffd400;
+  --block: #c01f0e;
+  --advise: #7a5200;
+  --pass: #0a6b3d;
+
+  --sans: 'Archivo Variable', 'Nirmala UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+  --gutter: clamp(16px, 2.5vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 72px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+pre,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2 {
+  font-stretch: 88%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.08;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+code,
+pre,
+.mono {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+}
+code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--mark);
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--mark);
+}
+.btn:active {
+  translate: 0 1px;
+}
+.btn-solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-solid:hover {
+  background: var(--mark);
+  color: var(--ink);
+}
+.wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
