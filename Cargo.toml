@@ -1,0 +1,26 @@
+[package]
+name = "pe-hardening-audit"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.88"
+description = "Zero-unsafe static Windows PE/DLL exploit-mitigation, W+X section, embedded manifest, Authenticode, and Win32 import-surface auditor with SARIF 2.1.0 output."
+repository = "https://github.com/05nercopolis/pe-hardening-audit"
+keywords = ["windows", "pe", "security", "binary-analysis", "sarif"]
+categories = ["command-line-utilities", "development-tools", "security"]
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = "deny"
+pedantic = "warn"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+proptest = "1"
+tempfile = "3"
