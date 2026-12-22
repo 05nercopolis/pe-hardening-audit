@@ -345,7 +345,7 @@ mod tests {
     fn hardened_pe64_passes_with_zero_findings() {
         let report = audit_pe_summary("hardened.exe", hardened_pe64());
         assert!(report.passed);
-        assert!(report.findings.is_empty());
+        assert_eq!(report.findings, Vec::new());
     }
 
     #[test]

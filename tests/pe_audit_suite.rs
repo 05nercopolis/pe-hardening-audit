@@ -512,7 +512,7 @@ fn hardened_pe32_plus_binary_passes_with_zero_findings() {
     let report = audit_pe_bytes("hardened64.exe", &bytes).expect("valid hardened PE32+");
 
     assert!(report.passed);
-    assert!(report.findings.is_empty());
+    assert_eq!(report.findings, Vec::new());
     assert_eq!(report.summary.format, PeFormat::Pe32Plus);
     assert!(!report.summary.is_dll);
     assert!(report.summary.has_authenticode);
@@ -587,7 +587,7 @@ fn enforces_pe32_safeseh_or_no_seh_policy() {
     let no_seh_report =
         audit_pe_bytes("noseh32.exe", &build_synthetic_pe(&with_no_seh)).expect("valid PE32");
     assert!(no_seh_report.passed);
-    assert!(no_seh_report.findings.is_empty());
+    assert_eq!(no_seh_report.findings, Vec::new());
 
     let mut with_handlers = hardened_pe32_config();
     with_handlers.is_dll = true;
@@ -596,7 +596,7 @@ fn enforces_pe32_safeseh_or_no_seh_policy() {
         audit_pe_bytes("safeseh32.dll", &build_synthetic_pe(&with_handlers)).expect("valid PE32");
     assert!(safeseh_report.passed);
     assert!(safeseh_report.summary.is_dll);
-    assert!(safeseh_report.findings.is_empty());
+    assert_eq!(safeseh_report.findings, Vec::new());
 }
 
 #[test]
@@ -771,7 +771,7 @@ fn cli_smoke_scan_inspect_sarif_and_error_exit_codes() {
     let parsed_ok: AuditReport =
         serde_json::from_slice(&scan_ok.stdout).expect("valid AuditReport JSON");
     assert!(parsed_ok.passed);
-    assert!(parsed_ok.findings.is_empty());
+    assert_eq!(parsed_ok.findings, Vec::new());
 
     let scan_sarif = Command::new(bin)
         .args([
@@ -789,11 +789,11 @@ fn cli_smoke_scan_inspect_sarif_and_error_exit_codes() {
         sarif_json["runs"][0]["tool"]["driver"]["name"],
         "pe-hardening-audit"
     );
-    assert!(
-        !sarif_json["runs"][0]["results"]
+    assert_ne!(
+        sarif_json["runs"][0]["results"]
             .as_array()
-            .expect("results array")
-            .is_empty()
+            .expect("results array"),
+        &Vec::<Value>::new()
     );
 
     let inspect_ok = Command::new(bin)
